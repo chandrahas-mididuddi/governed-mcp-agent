@@ -1,0 +1,21 @@
+# Role -> tools that role is allowed to call.
+# Every tool call is checked against this file before it runs.
+# A role that is not listed here can call nothing.
+# Tool names must match the registry in governed_mcp_agent/registry.py.
+# "risky" tools (see the registry) also need a human approval before
+# they run, even for a role that is allowed to call them.
+roles:
+  viewer:
+    - search_documents
+    - fetch_record
+  analyst:
+    - search_documents
+    - fetch_record
+  editor:
+    - search_documents
+    - fetch_record
+    - update_record
+  admin:
+    - search_documents
+    - fetch_record
+    - update_record
